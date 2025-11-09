@@ -1,0 +1,11 @@
+<h1>Index page is running</h1>
+<table align="center" border="1px">
+    {%for i in emp%}
+        <h2>{{i}}</h2>
+    {%endfor%}
+</table>
+<form action="addname" method="post">
+    {%csrf_token%}
+    uname<input type="text" name="uname" /><br/>
+    <button>send data to server</button>
+</form>

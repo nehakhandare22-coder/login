@@ -1,0 +1,9 @@
+<form action="" method="post">
+    {%csrf_token%}
+    UserName<input type="text" name="uname" /><br/>
+    Password<input type="password" name="pwd" /><br/>
+    <input type="submit" value="Login" />
+</form>
+{%for message in messages%}
+{{message}}
+{%endfor%}

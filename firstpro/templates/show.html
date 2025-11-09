@@ -1,0 +1,29 @@
+<h1>Show page is running</h1>
+<form action="" method="post">
+    {%csrf_token%}
+    Name<input type="text" name="name" /><br/>
+    Sal<input type="number" name="sal" /><br/>
+    <button>Add Emp</button>
+</form>
+<table align="center" border="1px">
+    {%for i in data%}
+    <tr>
+        <form action="updateemp" method="post">
+        {%csrf_token%}
+        <td>{{i.id}}<input type="hidden" name="eid" value="{{i.id}}" /></td>
+        <td><input type="text" name="name" value="{{i.name}}" /></td>
+        <td><input type="number" name="sal" value="{{i.sal}}" /></td>
+        <td><input type="submit" value="update" /></td>
+        </form>
+        <td><a href="deleteemp?eid={{i.id}}">Delete</a></td>
+    </tr>
+    {%endfor%}
+</table>
+<form action="searchemp" method="post">
+    {%csrf_token%}
+    Id<input type="number" name="eid" />
+    <input type="submit" value="search" />
+</form>
+{%for message in messages%}
+{{message}}
+{%endfor%}
